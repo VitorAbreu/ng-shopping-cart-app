@@ -1,8 +1,31 @@
-<span *ngIf="item; else notInCart">
-  <button (click)="cart.removeProduct(product)">-</button>
-  <input disabled [value]="item.amount" />
-  <button (click)="cart.addProduct(product)">+</button>
+<span
+  *ngIf="item; else notInCart"
+  class="cart-controls d-inline-flex align-items-center"
+>
+  <button
+    type="button"
+    class="btn btn-outline-secondary cart-btn"
+    (click)="cart.removeProduct(product)"
+    aria-label="Decrease"
+  >
+    -
+  </button>
+  <input class="cart-amount" type="text" disabled [value]="item.amount" />
+  <button
+    type="button"
+    class="btn btn-outline-secondary cart-btn"
+    (click)="cart.addProduct(product)"
+    aria-label="Increase"
+  >
+    +
+  </button>
 </span>
 <ng-template #notInCart>
-  <button (click)="cart.addProduct(product)">Add to Cart</button>
+  <button
+    type="button"
+    class="btn btn-add-cart w-100"
+    (click)="cart.addProduct(product)"
+  >
+    + Add to cart
+  </button>
 </ng-template>

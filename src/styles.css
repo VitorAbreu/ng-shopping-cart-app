@@ -1,1 +1,19 @@
 /* You can add global styles to this file, and also import other style files */
+
+:root {
+  --primary-color: #ee6b2f;
+  --secondary-color: #334d65;
+  --border-default: #d5d5d5;
+  --font-color-default: #3b3b3b;
+  --text-muted: #5e5e5e;
+  --success-color: #91d13f;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--font-color-default);
+}
+
+.text-primary-custom {
+  color: var(--primary-color) !important;
+}

@@ -1,1 +1,109 @@
-<p>product-form works!</p>
+<form
+  class="product-form"
+  novalidate
+  [formGroup]="form"
+  (ngSubmit)="onSubmit()"
+>
+  <h2 class="product-form-title font-weight-bold mb-4">Add a new Product</h2>
+
+  <div *ngIf="saveError" class="alert alert-danger small mb-3" role="alert">
+    Não foi possível salvar. Tente novamente.
+  </div>
+
+  <div class="form-group mb-3">
+    <label class="product-form-label mb-1 d-block" for="productName"
+      >Name</label
+    >
+    <input
+      type="text"
+      class="form-control product-form-control"
+      [class.is-invalid]="showError('name')"
+      id="productName"
+      formControlName="name"
+      autocomplete="off"
+    />
+    <div class="invalid-feedback d-block" *ngIf="showError('name')">
+      <span *ngIf="form.get('name').errors?.required">Obrigatório.</span>
+      <span *ngIf="form.get('name').errors?.maxlength"
+        >Máximo 30 caracteres.</span
+      >
+    </div>
+  </div>
+
+  <div class="form-group mb-3">
+    <label class="product-form-label mb-1 d-block" for="productDescription"
+      >Description</label
+    >
+    <input
+      type="text"
+      class="form-control product-form-control"
+      [class.is-invalid]="showError('description')"
+      id="productDescription"
+      formControlName="description"
+      autocomplete="off"
+    />
+    <div class="invalid-feedback d-block" *ngIf="showError('description')">
+      Obrigatório.
+    </div>
+  </div>
+
+  <div class="form-group mb-3">
+    <label class="product-form-label mb-1 d-block" for="productPrice"
+      >Price</label
+    >
+    <input
+      type="text"
+      inputmode="decimal"
+      class="form-control product-form-control product-form-control--price"
+      [class.is-invalid]="showError('price')"
+      id="productPrice"
+      formControlName="price"
+      autocomplete="off"
+    />
+    <div class="invalid-feedback d-block" *ngIf="showError('price')">
+      <span *ngIf="form.get('price').errors?.required">Obrigatório.</span>
+      <span *ngIf="form.get('price').errors?.min">Valor deve ser maior que 0.</span>
+      <span *ngIf="form.get('price').errors?.pattern"
+        >Use apenas números (ex.: 99 ou 99.99).</span
+      >
+    </div>
+  </div>
+
+  <div class="form-group mb-4">
+    <label class="product-form-label mb-1 d-block" for="productImgUrl"
+      >Img URL</label
+    >
+    <input
+      type="url"
+      class="form-control product-form-control"
+      [class.is-invalid]="showError('imgUrl')"
+      id="productImgUrl"
+      formControlName="imgUrl"
+      autocomplete="off"
+    />
+    <div class="invalid-feedback d-block" *ngIf="showError('imgUrl')">
+      Informe uma URL válida.
+    </div>
+  </div>
+
+  <div class="d-flex align-items-center justify-content-between flex-wrap">
+    <button
+      type="button"
+      class="btn btn-link product-form-reset p-0"
+      (click)="onReset()"
+    >
+      Reset
+    </button>
+    <button
+      type="submit"
+      class="btn btn-save-product d-flex align-items-center"
+      [disabled]="saving"
+    >
+      <i
+        class="fas fa-check mr-2 product-form-check-icon"
+        aria-hidden="true"
+      ></i>
+      Save
+    </button>
+  </div>
+</form>

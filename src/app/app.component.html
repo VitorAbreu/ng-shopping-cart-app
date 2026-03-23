@@ -1,11 +1,52 @@
-<div class="container">
-  <div class="row mb-4">
-    <div class="col">
-      <h1 class="display-2">{{title}}</h1>
+<nav class="navbar navbar-expand-lg navbar-dark navbar-main">
+  <div class="container-fluid">
+    <!-- Brand / Logo -->
+    <a class="navbar-brand" href="#">
+      <img src="assets/logo.svg" alt="Logo" class="navbar-logo" />
+    </a>
+
+    <div
+      class="navbar-collapse d-flex flex-grow-1 align-items-stretch flex-wrap"
+      id="navbarMain"
+    >
+      <!-- Nav links -->
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item nav-item-active">
+          <a class="nav-link" href="#">Produtos</a>
+        </li>
+      </ul>
+
+      <!-- Cart section -->
+      <div class="cart-section d-flex align-items-center position-relative">
+        <a
+          class="d-flex align-items-center cart-toggle"
+          href="javascript:void(0)"
+          (click)="toggleCart()"
+        >
+          <div class="position-relative mr-1">
+            <i class="fas fa-cart-shopping text-white"></i>
+            <span
+              class="badge badge-danger position-absolute cart-badge"
+              *ngIf="cartCount$ | async as count"
+              >{{ count }}</span
+            >
+          </div>
+          <span class="cart-total text-white mx-2">{{
+            (cartTotal$ | async) || 0
+              | currency: "BRL" : "symbol" : "1.2-2" : "pt-BR"
+          }}</span>
+          <i class="fa-solid fa-chevron-down text-white"></i>
+        </a>
+
+        <div class="cart-dropdown" *ngIf="cartOpen">
+          <cart></cart>
+        </div>
+      </div>
     </div>
   </div>
-</div>
-<div class="container">
+</nav>
+
+<div class="container-fluid container-background">
   <div class="row">
     <div class="col">
       <home-page></home-page>

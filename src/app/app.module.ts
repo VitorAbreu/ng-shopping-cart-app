@@ -1,7 +1,11 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { NgModule, LOCALE_ID } from '@angular/core';
+import { registerLocaleData } from '@angular/common';
+import localePtBr from '@angular/common/locales/pt';
 
 import { HttpClientModule } from '@angular/common/http';
+
+registerLocaleData(localePtBr, 'pt-BR');
 import { HttpClientInMemoryWebApiModule } from 'angular-in-memory-web-api';
 import { InMemoryBackendService } from './in-memory-backend-service'
 
@@ -31,6 +35,7 @@ import { ComponentsModule } from './components/components.module';
     ProductsService,
     CartDataService,
     CartService,
+    { provide: LOCALE_ID, useValue: 'pt-BR' },
   ],
   bootstrap: [AppComponent]
 })

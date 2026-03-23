@@ -1,0 +1,8 @@
+<products-list>
+  <ng-container *forProduct="let product; ofType: 'default'">
+    <span class="test-product">{{ product.name }} DEFAULT OVERRIDE</span>
+  </ng-container>
+  <ng-container *forProduct="let product; ofType: 'test'">
+    <span class="test-product">{{ product.name }} TEST TEMPLATE</span>
+  </ng-container>
+</products-list>

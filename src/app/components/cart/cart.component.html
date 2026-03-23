@@ -1,15 +1,19 @@
-<div class="list-group">
-  <div class="list-group-item" *ngFor="let item of items$ | async">
-    <button class="close" (click)="cart.removeProduct(item.product, true)">
-      &times;
-    </button>
-    <p>{{ item.product.name }} x {{ item.amount }}</p>
-    <small
-      >{{ item.product.price }}€ x {{ item.amount }} =
-      {{ item.subtotal }}€</small
-    >
-  </div>
+<div class="cart-dropdown-header">
+  <span class="cart-dropdown-title">Cart Items</span>
+  <a href="javascript:void(0)" class="cart-clear-all" (click)="clearAll()">
+    <i class="far fa-trash-alt"></i>
+    <span class="cart-clear-all-text">clear all</span>
+  </a>
 </div>
-<div class="text-center p-4 mt-2">
-  <h4>Total : {{ total$ | async }}€</h4>
+<div class="cart-dropdown-items">
+  <div class="cart-dropdown-item" *ngFor="let item of items$ | async">
+    <div class="cart-item-info">
+      <i class="far fa-trash-alt cart-item-delete" (click)="cart.removeProduct(item.product, true)"></i>
+      <span>{{ item.amount }} x {{ item.product.name }}</span>
+    </div>
+    <span class="cart-item-price">R$ {{ item.subtotal | number:'1.2-2' }}</span>
+  </div>
+  <div class="cart-dropdown-empty" *ngIf="(items$ | async)?.length === 0">
+    Carrinho vazio
+  </div>
 </div>

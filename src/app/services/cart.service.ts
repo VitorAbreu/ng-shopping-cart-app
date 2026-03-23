@@ -1,8 +1,8 @@
 import { CartDataService } from './cart-data.service';
 import { Injectable } from '@angular/core';
 import { CartItem } from '../core/interfaces/cart-item.interface';
-import { Subject } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { BehaviorSubject } from 'rxjs';
+import { map, take } from 'rxjs/operators';
 import { Product } from '../core/interfaces/product.interface';
 
 interface CartProducts {
@@ -12,28 +12,69 @@ interface CartProducts {
 
 @Injectable()
 export class CartService {
-    protected _products = {
+    protected _products: CartProducts = {
         items: [],
         total: 0,
     };
 
-    protected _cartState = new Subject<CartProducts>();
+    protected _cartState = new BehaviorSubject<CartProducts>({
+        items: [],
+        total: 0,
+    });
 
     constructor(
         protected dataService: CartDataService,
     ) { }
 
     getStoredCartItems() {
-        this.dataService.fetchAll().subscribe();
+        this.dataService.fetchAll().pipe(take(1)).subscribe(
+            (items) => {
+                const list = items || [];
+                const total = this.calculateTotal(list);
+                this.updateCartState({ items: list, total });
+            },
+        );
     }
 
-
     addProduct(product: Product) {
-       
+        const items = [...this.getProducts().items];
+        const idx = items.findIndex((i) => i.product.id === product.id);
+
+        if (idx >= 0) {
+            const item = items[idx];
+            item.amount += 1;
+            this.calculateSubtotal(item);
+        } else {
+            const newItem: CartItem = {
+                id: product.id,
+                product,
+                amount: 1,
+                subtotal: product.price,
+            };
+            items.push(newItem);
+        }
+
+        const total = this.calculateTotal(items);
+        this.updateCartState({ items, total });
     }
 
     removeProduct(product: Product, shouldRemoveAll = false) {
-      
+        const items = [...this.getProducts().items];
+        const idx = items.findIndex((i) => i.product.id === product.id);
+        if (idx < 0) {
+            return;
+        }
+
+        const item = items[idx];
+        if (shouldRemoveAll || item.amount <= 1) {
+            items.splice(idx, 1);
+        } else {
+            item.amount -= 1;
+            this.calculateSubtotal(item);
+        }
+
+        const total = this.calculateTotal(items);
+        this.updateCartState({ items, total });
     }
 
     //HELPER METHODS
@@ -61,7 +102,9 @@ export class CartService {
     }
 
     getItem(id: number) {
-        return this.getProducts().items.find(item => item.id === id);
+        return this.getProducts().items.find(
+            (item) => item.product.id === id,
+        );
     }
 
     getTotal() {

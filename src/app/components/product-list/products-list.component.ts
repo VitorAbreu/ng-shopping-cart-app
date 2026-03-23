@@ -1,6 +1,5 @@
 import {
     AfterContentInit,
-    AfterViewInit,
     ChangeDetectionStrategy,
     Component,
     ContentChildren,
@@ -8,7 +7,6 @@ import {
     OnInit,
     QueryList,
     TemplateRef,
-    ViewChild,
 } from '@angular/core';
 
 import { ForProductDirective } from '../../core/directives/for-product.directive';
@@ -20,9 +18,7 @@ import { Product } from '../../core/interfaces/product.interface';
     styleUrls: ['products-list.component.css'],
     changeDetection: ChangeDetectionStrategy.Default
 })
-export class ProductsListComponent implements OnInit, AfterContentInit, AfterViewInit {
-    @ViewChild(ForProductDirective, { read: ForProductDirective, static: true }) defaultTemplate: ForProductDirective;
-
+export class ProductsListComponent implements OnInit, AfterContentInit {
     @ContentChildren(ForProductDirective, { read: ForProductDirective }) productContainers = new QueryList<ForProductDirective>();
 
     @Input() products: Product[];
@@ -40,17 +36,15 @@ export class ProductsListComponent implements OnInit, AfterContentInit, AfterVie
         });
     }
 
-    ngAfterViewInit(): void {
-    }
-
+    /**
+     * Template específico por `product.type` quando existir; senão sempre `default`.
+     */
     getTemplate(product: Product): TemplateRef<any> {
-        let template: TemplateRef<any>;
-
-        if (product.type) {
-            template = this.templates[product.type];
-        }
-
-        return template;
+        const byType =
+            product?.type != null && product.type !== ''
+                ? this.templates[product.type]
+                : undefined;
+        return byType ?? this.templates['default'];
     }
 
     getContext(product: Product) {

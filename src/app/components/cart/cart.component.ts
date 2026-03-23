@@ -15,9 +15,12 @@ export class CartComponent {
     constructor(
         public cart: CartService,
     ) {
-        cart.getStoredCartItems();
-
         this.items$ = cart.getCartUpdates();
         this.total$ = cart.getTotalUpdates();
+    }
+
+    clearAll(): void {
+        const items = this.cart.getItems();
+        items.forEach(item => this.cart.removeProduct(item.product, true));
     }
 }

@@ -1,46 +1,22 @@
 import { async, ComponentFixture, TestBed } from "@angular/core/testing";
-import { CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
+import { By } from "@angular/platform-browser";
 
 import { ProductsListComponent } from "./products-list.component";
-
-import { Component, OnInit } from "@angular/core";
-import { ForProductDirective } from "../../core/directives/for-product.directive";
-
-import { By } from "@angular/platform-browser";
-import { ComponentsModule } from "../components.module";
-
-@Component({
-  template: `
-    <products-list>
-      <ng-container *forProduct="let product; ofType: 'default'">
-        <span class="test-product">{{ product.name }} DEFAULT OVERRIDE</span>
-      </ng-container>
-      <ng-container *forProduct="let product; ofType: 'test'">
-        <span class="test-product">{{ product.name }} TEST TEMPLATE</span>
-      </ng-container>
-    </products-list>
-  `,
-})
-export class TestComponent implements OnInit {
-  constructor() {}
-
-  ngOnInit() {}
-}
+import { ProductsListTestHostComponent } from "./products-list.test-host.component";
+import { ProductsListTestingModule } from "./products-list.testing.module";
 
 describe("ProductsListComponent", () => {
   let component: ProductsListComponent;
-  let fixture: ComponentFixture<TestComponent>;
+  let fixture: ComponentFixture<ProductsListTestHostComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ProductsListComponent, TestComponent, ForProductDirective],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      imports: [ProductsListTestingModule],
     }).compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(TestComponent);
-    // fixture.elementRef.nativeElement;
+    fixture = TestBed.createComponent(ProductsListTestHostComponent);
     component = fixture.debugElement.query(
       By.directive(ProductsListComponent)
     ).componentInstance;
@@ -58,7 +34,7 @@ describe("ProductsListComponent", () => {
     ];
     fixture.detectChanges();
     expect(
-      fixture.debugElement.queryAll(By.css(".list-group-item")).length
+      fixture.debugElement.queryAll(By.css(".product-grid-item")).length
     ).toEqual(component.products.length);
   });
 
@@ -76,6 +52,17 @@ describe("ProductsListComponent", () => {
   it("should render default template provided type has no template", () => {
     component.products = [
       { id: 124, name: "Test 124", price: 150, type: "outlet" },
+    ];
+    fixture.detectChanges();
+    expect(
+      fixture.debugElement.query(By.css(".test-product")).nativeElement
+        .textContent
+    ).toContain("DEFAULT OVERRIDE");
+  });
+
+  it("should fall back to default when type is registered in product but not in templates", () => {
+    component.products = [
+      { id: 200, name: "Promo item", price: 50, type: "promo" },
     ];
     fixture.detectChanges();
     expect(

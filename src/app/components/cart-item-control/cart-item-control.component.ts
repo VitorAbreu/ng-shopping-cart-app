@@ -17,20 +17,26 @@ import { CartService } from "../../services/cart.service";
   styleUrls: ["cart-item-control.component.css"],
   changeDetection: ChangeDetectionStrategy.Default,
 })
-export class CartItemControlComponent implements OnInit {
+export class CartItemControlComponent implements OnInit, OnDestroy {
   @Input() product: Product;
 
   item: CartItem;
-  cartItem$: Subscription;
+  private cartItemSub: Subscription;
 
   constructor(public cart: CartService) {}
 
   ngOnInit() {
     this.item = this.cart.getItem(this.product.id);
-    this.cartItem$ = this.cart
+    this.cartItemSub = this.cart
       .getItemUpdates(this.product.id)
       .subscribe((item) => {
         this.item = item;
       });
+  }
+
+  ngOnDestroy(): void {
+    if (this.cartItemSub) {
+      this.cartItemSub.unsubscribe();
+    }
   }
 }

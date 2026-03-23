@@ -1,0 +1,65 @@
+.product-form-title {
+  color: var(--secondary-color);
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.product-form-label {
+  color: var(--font-color-default);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.product-form-control {
+  background-color: #fff;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  height: 40px;
+  font-size: 16px;
+  color: var(--font-color-default);
+}
+
+.product-form-control:focus {
+  border-color: var(--border-default);
+  box-shadow: 0 0 0 0.2rem rgba(51, 77, 101, 0.15);
+}
+
+.product-form-control--price {
+  max-width: 87px;
+}
+
+.btn-save-product {
+  min-width: 80px;
+  height: 40px;
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  background-color: transparent;
+  color: var(--font-color-default);
+  font-size: 16px;
+  font-weight: 400;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.btn-save-product:hover {
+  background-color: #f8f9fa;
+  color: var(--font-color-default);
+  border-color: var(--border-default);
+}
+
+.product-form-check-icon {
+  color: var(--success-color);
+  font-size: 18px;
+}
+
+.product-form-reset {
+  color: var(--font-color-default);
+  font-size: 16px;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.product-form-reset:hover {
+  color: var(--font-color-default);
+  text-decoration: underline;
+}
